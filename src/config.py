@@ -12,19 +12,19 @@ OUT_DIR = os.path.join(ROOT, "results")
 os.makedirs(NET_DIR, exist_ok=True); os.makedirs(OUT_DIR, exist_ok=True)
 NET_FILE = os.path.join(NET_DIR, "intersection.net.xml")
 
-# ---- simulation ----
-HORIZON = 1800          # simulated seconds per scenario
+# simulation
+HORIZON = 1800          
 TLS_ID = "C"
 APPROACHES = ["N", "S", "E", "W"]
 NS, EW = ["N", "S"], ["E", "W"]
 
-# ---- safety layer (applies to EVERY controller, incl. GP) ----
+# safety layer (applies to EVERY controller, incl. GP)
 YELLOW = 3
 ALL_RED = 1
 MIN_GREEN = 8
 MAX_GREEN = 60
 
-# ---- demand patterns: veh/hour per approach, per third of the horizon ----
+# demand patterns: veh/hour per approach, per third of the horizon 
 # order of each list = [first third, second third, last third]
 PATTERNS = {
     "low":    {"N": [300]*3, "S": [300]*3, "E": [300]*3, "W": [300]*3},
@@ -38,13 +38,13 @@ PATTERNS = {
 }
 TURN_PROBS = {"straight": 0.6, "left": 0.2, "right": 0.2}
 
-# ---- fixed data split (never touch TEST while tuning) ----
+# fixed data split (never touch TEST while tuning)
 TRAIN = [("medium", 1), ("medium", 2), ("rush", 3), ("rush", 4), ("high", 5)]
 VAL   = [("medium", 6), ("rush", 7), ("high", 8)]
 TEST  = [(p, s) for p in ["low", "medium", "high", "rush", "asym"]
          for s in range(100, 105)]          # 5 patterns x 5 seeds = 25 runs
 # NOTE: 'low' and 'asym' are never seen during evolution.
 
-# ---- prediction ----
-BIN_S = 120             # detector bin length (s)
+# prediction
+BIN_S = 120             
 N_LAGS = 4
