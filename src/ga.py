@@ -47,7 +47,7 @@ def run(n_proc=2, pop=POP, gens=GENS):
     pool = get_pool(n_proc)
     tb.register("map", pool.map if pool else map)
     hof = tools.HallOfFame(3)
-    if os.path.exists(CKPT):                                   # ---- resume ----
+    if os.path.exists(CKPT):                                  
         st = pickle.load(open(CKPT, "rb"))
         popu, log, g0, n_evals = st["pop"], st["log"], st["gen"] + 1, st["n_evals"]
         random.setstate(st["rng"]); hof.update(popu)
