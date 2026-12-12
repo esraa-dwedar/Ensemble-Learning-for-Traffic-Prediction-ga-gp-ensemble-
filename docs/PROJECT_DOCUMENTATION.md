@@ -1,6 +1,5 @@
 # Project Documentation: Intelligent Traffic Management with GA, GP and Ensemble Learning
 
-**Course project C** - Genetic Algorithms, Genetic Programming and Ensemble Learning in Practice
 **Tool:** SUMO (headless, via `libsumo`) - **Language:** Python - **Author:** Esraa Dwedar
 
 All numbers in this document come from the files in [`../results/`](../results). Where a statement was checked
