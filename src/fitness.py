@@ -12,7 +12,7 @@ def scalar_cost(r):
 
 def prepare(scenarios):
     build_network()
-    for p, s in scenarios: route_file(p, s)       # create files once, in the parent
+    for p, s in scenarios: route_file(p, s)      
 
 def eval_controller(make_controller, scenarios):
     """Mean cost over scenarios + number of simulations used."""
