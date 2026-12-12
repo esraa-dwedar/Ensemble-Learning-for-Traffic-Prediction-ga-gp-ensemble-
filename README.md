@@ -37,8 +37,8 @@ and run the cells in order. Results are stored on Google Drive, and GA/GP resume
 **Local machine** (Python 3.9+, Linux/macOS/Windows):
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/traffic-ga-gp-ensemble.git
-cd traffic-ga-gp-ensemble
+git clone https://github.com/esraa-dwedar/Ensemble-Learning-for-Traffic-Prediction-ga-gp-ensemble-.git
+cd Ensemble-Learning-for-Traffic-Prediction-ga-gp-ensemble-
 pip install -r requirements.txt
 cd src
 python run_all.py check          # sanity check + baselines on validation scenarios (~10 s)
