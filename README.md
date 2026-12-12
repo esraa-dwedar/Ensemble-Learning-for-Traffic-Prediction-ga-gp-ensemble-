@@ -1,7 +1,5 @@
 # Smart Traffic Management with Genetic Algorithms, Genetic Programming and Ensemble Learning
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/traffic-ga-gp-ensemble/blob/main/notebooks/colab_runner.ipynb)
-
 Project : Intelligent Traffic Management and Traffic Light Optimization
 A single signalised 4-way intersection is simulated in [SUMO](https://eclipse.dev/sumo/) and controlled by:
 
