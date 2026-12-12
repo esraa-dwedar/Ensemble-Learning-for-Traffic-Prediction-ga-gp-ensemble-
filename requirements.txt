@@ -1,0 +1,10 @@
+eclipse-sumo
+traci
+sumolib
+libsumo
+deap
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
