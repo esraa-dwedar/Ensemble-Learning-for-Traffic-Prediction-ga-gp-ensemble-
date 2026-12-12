@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/traffic-ga-gp-ensemble/blob/main/notebooks/colab_runner.ipynb)
 
-Individual project for the Machine Learning course (Project C: Intelligent Traffic Management and Traffic Light Optimization).
+Project : Intelligent Traffic Management and Traffic Light Optimization
 A single signalised 4-way intersection is simulated in [SUMO](https://eclipse.dev/sumo/) and controlled by:
 
 | Method | What it is |
