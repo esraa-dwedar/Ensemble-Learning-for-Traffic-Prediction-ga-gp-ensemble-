@@ -38,7 +38,7 @@ def main(n_proc=2):
     df = pd.DataFrame(rows); df.to_csv(os.path.join(OUT_DIR, "test_runs.csv"), index=False)
     cols = ["avg_wait", "avg_queue", "avg_travel", "throughput", "unfinished", "cost"]
     order = ["low", "medium", "high", "rush", "asym"]
-    # ---- tables ----
+    # tables
     overall = df.groupby("method")[cols].mean().loc[METHODS].round(2)
     per = df.groupby(["pattern", "method"])[cols].mean().round(2)
     overall.to_csv(os.path.join(OUT_DIR, "table_overall.csv")); per.to_csv(os.path.join(OUT_DIR, "table_per_pattern.csv"))
@@ -50,12 +50,12 @@ def main(n_proc=2):
     for m in METHODS[1:]:
         c = df[df.method == m].set_index(["pattern", "seed"])["cost"]
         imp = (100 * (base - c) / base); print(f"{m:34s} {imp.mean():6.1f}%   (wins {int((imp > 0).sum())}/25)")
-    # ---- budgets ----
+    # budgets
     for n in ("ga", "gp"):
         f = os.path.join(OUT_DIR, f"{n}_result.json")
         if os.path.exists(f):
             r = json.load(open(f)); print(f"{n.upper()}: {r['fitness_evals']} fitness evals = {r['simulations']} simulations, {r['seconds']/60:.1f} min")
-    # ---- figures ----
+    # figures
     fig, ax = plt.subplots(1, 2, figsize=(11, 4))
     for n, a in (("ga", ax[0]), ("gp", ax[1])):
         f = os.path.join(OUT_DIR, f"{n}_result.json")
