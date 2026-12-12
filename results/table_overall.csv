@@ -1,0 +1,7 @@
+method,avg_wait,avg_queue,avg_travel,throughput,unfinished,cost
+Fixed-time (baseline),23.59,16.23,69.84,1029.76,58.4,37.55
+Actuated (baseline 2),8.83,6.62,55.31,1049.08,40.76,16.21
+GA plan,15.71,10.77,73.31,1031.24,53.6,26.46
+GP rule,8.99,6.7,54.89,1049.12,40.6,16.4
+Predictive split (persistence),18.02,12.61,62.76,1042.32,46.32,28.95
+Predictive split (ensemble),18.52,12.96,63.55,1041.68,46.68,29.67

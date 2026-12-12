@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# generated at run time. Only the 3 network files are committed so the road layout can be inspected
+sumo_files/*
+!sumo_files/i.nod.xml
+!sumo_files/i.edg.xml
+!sumo_files/intersection.net.xml
+# non-portable run artefacts: checkpoints (would make a re-run "resume" instead of start fresh),
+# trained model (pickle, breaks across scikit-learn versions) and a cache array
+results/*.pkl
+results/*.joblib
+results/*.npy

@@ -1,0 +1,7 @@
+method,avg_wait_default,avg_queue_default,cost_default,avg_wait_fine,avg_queue_fine,cost_fine,cost_improvement_vs_fixed_default_%,cost_improvement_vs_fixed_fine_%,switches_per_run
+Fixed-time (baseline),23.59,16.23,37.55,27.76,19.03,43.11,0.0,0.0,53.0
+Actuated (baseline 2),8.83,6.62,16.21,12.84,9.42,21.63,56.83,49.83,130.44
+GA plan,15.71,10.77,26.46,21.76,14.87,34.55,29.53,19.85,108.0
+GP rule,8.99,6.7,16.4,12.95,9.47,21.74,56.33,49.56,111.96
+Predictive split (persistence),18.02,12.61,28.95,21.16,14.73,33.16,22.89,23.07,49.12
+Predictive split (ensemble),18.52,12.96,29.67,21.73,15.14,33.97,20.99,21.2,49.0

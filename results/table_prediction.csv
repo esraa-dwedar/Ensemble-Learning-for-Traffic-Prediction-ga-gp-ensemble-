@@ -1,0 +1,8 @@
+,MAE,RMSE
+persistence(last bin),4.025,5.284
+mean of lags,3.912,5.088
+ridge,3.604,4.672
+rf,3.641,4.731
+hgb,3.625,4.706
+ensemble: average,3.614,4.688
+ensemble: stacking,3.603,4.676
