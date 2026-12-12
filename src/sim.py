@@ -61,7 +61,7 @@ def run_scenario(controller, pattern, seed, collect_counts=False, horizon=HORIZO
         seen_on = set()
         obs = Obs(); obs.counts = counts
         while t < horizon:
-            # ---- observe ----
+            # observe
             for a in APPROACHES:
                 q, w = 0, 0.0
                 for ln in lanes[a]:
@@ -75,7 +75,7 @@ def run_scenario(controller, pattern, seed, collect_counts=False, horizon=HORIZO
             queue_sum += sum(obs.q.values())
             q_trace.append((t, sum(obs.q.values())))
             halted_sec += sum(obs.q.values())
-            # ---- decide (safety layer) ----
+            # decide (safety layer)
             switch = False
             if elapsed >= MAX_GREEN:
                 switch = True
@@ -121,7 +121,7 @@ def _book(tt, depart, t, inserted):
         tt.append(t - depart.get(v, t))
     return tt, inserted
 
-# ----------------------------------------------------------------- controllers
+# controllers
 class FixedTime:
     """Baseline: same green for NS and EW all the time. (30/30 by default)"""
     def __init__(self, g_ns=30, g_ew=30): self.g = {NS_PHASE: g_ns, EW_PHASE: g_ew}
