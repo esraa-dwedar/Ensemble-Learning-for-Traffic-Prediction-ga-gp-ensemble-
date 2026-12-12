@@ -6,7 +6,7 @@ stage = sys.argv[1] if len(sys.argv) > 1 else "check"
 n_proc = int(sys.argv[2]) if len(sys.argv) > 2 else (os.cpu_count() or 1)
 random.seed(42); np.random.seed(42)
 
-if stage == "check":                      # sanity check + baselines on the VALIDATION scenarios
+if stage == "check":                      # on the VALIDATION scenarios
     from config import *
     from fitness import prepare, scalar_cost
     from sim import run_scenario, FixedTime, Actuated
