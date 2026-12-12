@@ -23,7 +23,7 @@ SPLIT = {"train": range(0, 28), "val": range(28, 34), "test": range(34, 40)}
 DATA_CSV = os.path.join(OUT_DIR, "traffic_counts.csv")
 MODEL_PATH = os.path.join(OUT_DIR, "ensemble.joblib")
 
-# ------------------------------------------------------------------ data generation
+# data generation
 def _profile_route(run, path):
     rng = random.Random(1000 + run)
     base = {a: rng.uniform(250, 600) for a in APPROACHES}
@@ -59,7 +59,7 @@ def generate_data(force=False):
         print(f"data run {run + 1}/{N_RUNS}", end="\r")
     df = pd.DataFrame(rows); df.to_csv(DATA_CSV, index=False); return df
 
-# ------------------------------------------------------------------ features
+# features
 def make_features(recent, a):
     """recent: dict approach -> list of last N_LAGS counts (oldest..newest). Returns feature vector for approach a."""
     lag = recent[a][-N_LAGS:][::-1]                       # newest first
@@ -80,7 +80,7 @@ def split(meta, which):
     idx = [i for i, (r, _) in enumerate(meta) if r in SPLIT[which]]
     return np.array(idx)
 
-# ------------------------------------------------------------------ models
+# models
 def base_models():
     return {"ridge": Ridge(alpha=1.0),
             "rf": RandomForestRegressor(n_estimators=150, max_depth=8, min_samples_leaf=5, random_state=42, n_jobs=-1),
@@ -123,7 +123,7 @@ def train_and_evaluate():
             np.column_stack([y[te], X[te][:, 0], ens.predict_stack(X[te]), ens.base_preds(X[te])]))
     return res
 
-# ------------------------------------------------------------------ predictor -> controller
+# predictor -> controller
 class Predictor:
     def __init__(self, kind="stack"):
         self.kind = kind
