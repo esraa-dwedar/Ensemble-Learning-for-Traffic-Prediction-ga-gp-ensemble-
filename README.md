@@ -2,7 +2,6 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/esraa-dwedar/Ensemble-Learning-for-Traffic-Prediction-ga-gp-ensemble-/blob/main/notebooks/colab_runner.ipynb)
 
-Machine Learning course project (**Project C: Smart Traffic Management**).
 A signalised 4-way intersection is simulated in [SUMO](https://eclipse.dev/sumo/) and controlled by:
 
 | Method | What it is |
